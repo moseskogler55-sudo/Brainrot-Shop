@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roblox Brainrots Shop</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+min-height:100vh;
+padding:20px;
+}
+
+.container{max-width:1200px;margin:0 auto}
+
+header{text-align:center;color:white;margin-bottom:40px}
+header h1{font-size:3em}
+header p{font-size:1.2em;opacity:.95}
+
+.badges{display:flex;justify-content:center;gap:15px;margin-top:20px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.15);padding:10px 18px;border-radius:20px;font-weight:bold}
+
+.card{
+background:white;
+border-radius:20px;
+padding:30px;
+margin-bottom:30px;
+box-shadow:0 10px 30px rgba(0,0,0,.2)
+}
+
+.preview-section{
+background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);
+color:white
+}
+
+.preview-placeholder{
+background:rgba(255,255,255,.2);
+border:2px dashed rgba(255,255,255,.5);
+border-radius:15px;
+padding:60px;
+text-align:center;
+margin-bottom:20px
+}
+
+.items-list{list-style:none}
+.items-list li{
+background:rgba(255,255,255,.1);
+padding:15px 20px;
+margin:10px 0;
+border-radius:10px;
+display:flex;
+justify-content:space-between
+}
+
+.price{font-weight:bold;font-size:1.3em}
+
+.scarcity{
+background:#ffebee;
+border-left:5px solid #f44336;
+padding:15px;
+border-radius:10px;
+font-weight:bold;
+color:#b71c1c;
+margin-top:20px
+}
+
+.counter{
+background:#e8f5e9;
+border-left:5px solid #4caf50;
+padding:15px;
+border-radius:10px;
+font-weight:bold;
+color:#1b5e20;
+margin-top:15px
+}
+
+.timer{
+background:#ede7f6;
+border-left:5px solid #673ab7;
+padding:15px;
+border-radius:10px;
+font-weight:bold;
+color:#311b92;
+margin-top:15px
+}
+
+.payment-btn{
+background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+color:white;
+padding:12px 25px;
+border-radius:10px;
+text-decoration:none;
+display:inline-block;
+margin:10px 10px 0 0;
+font-weight:bold
+}
+
+.vouch{
+background:#f1f5ff;
+border-left:4px solid #667eea;
+padding:15px;
+border-radius:10px;
+margin-bottom:15px
+}
+
+.contact-section{
+text-align:center;
+background:linear-gradient(135deg,#4facfe 0%,#00f2fe 100%);
+color:white
+}
+
+.discord-link{
+background:#5865F2;
+color:white;
+padding:15px 40px;
+border-radius:10px;
+text-decoration:none;
+display:inline-block;
+font-size:1.2em
+}
+
+.warning-box{
+background:#fff3e0;
+border-left:4px solid #ff9800;
+padding:15px;
+border-radius:10px
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+<h1>🔥 Roblox Brainrots Shop</h1>
+<p>High-Quality Brainrots • Instant Delivery • Trusted Seller</p>
+
+<div class="badges">
+<div class="badge">✅ Fast Delivery</div>
+<div class="badge">🔒 Trusted Seller</div>
+<div class="badge">⭐ High Quality</div>
+<div class="badge">💬 Discord Support</div>
+</div>
+</header>
+
+<div class="card preview-section">
+<h2>🎧 Previews</h2>
+
+<div class="preview-placeholder">
+📹 Insert audio / video previews here
+</div>
+
+<ul class="items-list">
+<li><span>Garama All Trades</span><span class="price">25€</span></li>
+<li><span>Rainbow Dragon</span><span class="price">50€</span></li>
+<li><span>Custom Brainrot (DM)</span><span class="price">Offer Based</span></li>
+</ul>
+
+<div class="scarcity">
+⏳ LIMITED AVAILABILITY — Few slots left today!
+</div>
+
+<div class="counter">
+🔥 <span id="soldCount">17</span> Brainrots sold today
+</div>
+
+<div class="timer">
+⏰ Offer resets in: <span id="countdown">--:--</span>
+</div>
+</div>
+
+<div class="card">
+<h2>💰 Payment</h2>
+<a href="https://paypal.me/DEINPAYPALNAME/25" class="payment-btn">Buy for 25€</a>
+<a href="https://paypal.me/DEINPAYPALNAME/50" class="payment-btn">Buy for 50€</a>
+</div>
+
+<div class="card">
+<h2>⭐ Customer Vouches</h2>
+<div class="vouch">“Fast delivery, insane quality.”</div>
+<div class="vouch">“Seller is legit, got it instantly.”</div>
+<div class="vouch">“Buying again for sure.”</div>
+</div>
+
+<div class="card contact-section">
+<h2>📩 Contact</h2>
+<p style="margin-bottom:20px;">DM on Discord after payment</p>
+<a href="#" class="discord-link">Discord: 1234567891234560639</a>
+</div>
+
+<div class="card">
+<div class="warning-box">
+⚠️ All sales are final. Digital goods only.
+</div>
+</div>
+
+</div>
+
+<script>
+// Fake sold counter (random increase)
+let sold = 17;
+setInterval(() => {
+sold += Math.floor(Math.random()*2);
+document.getElementById("soldCount").innerText = sold;
+}, 15000);
+
+// Countdown timer (30 minutes reset)
+let time = 1800;
+setInterval(() => {
+let min = Math.floor(time/60);
+let sec = time%60;
+document.getElementById("countdown").innerText =
+`${min}:${sec.toString().padStart(2,"0")}`;
+time--;
+if(time<=0) time=1800;
+},1000);
+</script>
+
+</body>
+</html>
